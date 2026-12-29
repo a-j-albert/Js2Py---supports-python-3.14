@@ -795,11 +795,7 @@ class FOR_IN(OP_CODE):
 
 # all opcodes...
 OP_CODES = {}
-g = ''
-for g in globals():
-    try:
-        if not issubclass(globals()[g], OP_CODE) or g == 'OP_CODE':
-            continue
-    except:
+for g, val in list(globals().items()):
+    if not isinstance(val, type) or not issubclass(val, OP_CODE) or g == 'OP_CODE':
         continue
-    OP_CODES[g] = globals()[g]
+    OP_CODES[g] = val
